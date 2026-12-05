@@ -5,249 +5,259 @@
 <head>
     <meta charset="utf-8">
     <title>{% block title %}Deep Logistics - Redefining Time{% endblock %}</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" name="viewport">
     <meta content="Deep Logistics - Logistics, Transportation, Cargo, India" name="keywords">
     <meta content="Deep Logistics offers seamless, secure, and dependable logistics solutions across India. FTL, PTL, Air, Rail, and Surface Cargo services." name="description">
+    <meta name="theme-color" content="#06110c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Motion flags (runs before first paint so animated elements never flash).
+         has-motion is skipped for visitors who prefer reduced motion. -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('js');
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                root.classList.add('has-motion');
+                try {
+                    if (sessionStorage.getItem('dl-curtain')) {
+                        sessionStorage.removeItem('dl-curtain');
+                        root.classList.add('is-entering');
+                    }
+                } catch (e) {}
+            }
+        })();
+    </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="{% static 'main/images/Fevicon_logo.png' %}">
+    <link rel="icon" type="image/png" href="{% static 'main/images/Fevicon_logo_256.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'main/images/Fevicon_logo_256.png' %}">
 
+    <!-- Preconnect to CDN domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-    <!-- Google Web Fonts (Poppins already loaded by me) -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Google Web Fonts — only weights actually used: 400, 500, 600, 700, 800, 900 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome (using my version 6) -->
+    <!-- Font Awesome 6 — subset only the icons we use -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-    <!-- Customized Bootstrap Stylesheet (using my version 5) -->
+    <!-- Bootstrap 5.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    {% load static %}
+
+    <!-- GSAP Core + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+    <!-- Lenis smooth scrolling (driven by the GSAP ticker in script.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+
     <link href="{% static 'main/css/style.css' %}" rel="stylesheet">
-
-    <!-- GSAP Core -->
-    <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
-
-    <!-- ScrollTrigger Plugin -->
-    <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
-
-    <!-- Lenis -->
-    <script src="https://unpkg.com/@studio-freight/lenis"></script>
-
 </head>
 
-<!-- Splash Screen -->
-<div id="splash-screen">
-    <div class="splash-content">
-        <img src="{% static 'main/images/Main_logo.png' %}" alt="Deep Logistics Logo">
-        <h1 class="company-name">Deep Logistics</h1>
-        <p class="tagline">Moving Trust. Delivering Excellence.</p>
-    </div>
-</div>
-
-
 <body>
-    <!-- Topbar Start -->
-    <div class="container-fluid bg-dark">
-        <div class="row py-2 px-lg-5">
-            <div class="col-lg-6 text-center text-lg-start mb-2 mb-lg-0">
-                <div class="d-inline-flex align-items-center text-white">
-                    <small><i class="fa fa-phone-alt me-2"></i>+91 7758990533</small>
-                    <small class="px-3">|</small>
-                    <small><i class="fa fa-envelope me-2"></i>deeplogisticsnagpur@gmail.com</small>
-                </div>
-            </div>
-            <div class="col-lg-6 text-center text-lg-end">
-                <div class="d-inline-flex align-items-center">
-                    <a class="text-white px-2" href=""><i class="fab fa-facebook-f"></i></a>
-                    <a class="text-white px-2" href=""><i class="fab fa-twitter"></i></a>
-                    <a class="text-white px-2" href=""><i class="fab fa-linkedin-in"></i></a>
-                    <a class="text-white px-2" href=""><i class="fab fa-instagram"></i></a>
-                    <a class="text-white ps-2" href=""><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" aria-hidden="true" style="display:none;">
+        <div class="splash-content">
+            <img src="{% static 'main/images/Main_logo.png' %}" alt="Deep Logistics Logo" width="180" height="180">
+            <h1 class="company-name">Deep Logistics</h1>
+            <p class="tagline">Moving Trust. Delivering Excellence.</p>
         </div>
     </div>
-    <!-- Topbar End -->
 
+    <!-- Scroll progress + page transition curtain (driven by script.js) -->
+    <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div>
+    <div class="page-curtain" aria-hidden="true">
+        <img src="{% static 'main/images/Main_logo.png' %}" alt="" width="96" height="96">
+    </div>
 
+    <div class="site-body">
     <!-- Navbar Start -->
-    <div class="container-fluid p-0">
-        <nav class="navbar navbar-expand-lg bg-light navbar-light py-3 py-lg-0 px-lg-5">
-            <a href="{% url 'home' %}" class="navbar-brand ms-lg-3">
-            <h1 class="m-0">
-                <img 
-                    src="/static/main/images/Main_logo.png" 
-                    alt="Deep Logistics"
-                    class="navbar-logo">
-            </h1>
-            </a>
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
-            <div class="navbar-nav m-auto py-0 navbar-nav-custom">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-modern" aria-label="Main navigation">
+            <div class="container">
 
-                <a href="{% url 'home' %}"
-                class="nav-item nav-link nav-link-custom {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
-                Home
+                <a href="{% url 'home' %}" class="navbar-brand">
+                    <img
+                        src="{% static 'main/images/Main_logo.png' %}"
+                        alt="Deep Logistics"
+                        class="navbar-logo"
+                        width="60" height="60"
+                    >
+                    <span class="navbar-brand-text">
+
+                    </span>
                 </a>
 
-                <a href="{% url 'about' %}"
-                class="nav-item nav-link nav-link-custom {% if request.resolver_match.url_name == 'about' %}active{% endif %}">
-                About
-                </a>
-
-                <a href="{% url 'service' %}"
-                class="nav-item nav-link nav-link-custom {% if request.resolver_match.url_name == 'service' %}active{% endif %}">
-                Service
-                </a>
-
-                <a href="{% url 'contact' %}"
-                class="nav-item nav-link nav-link-custom {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
-                Contact
-                </a>
-
-                <a href="{% url 'join_with_us' %}"
-                class="nav-item nav-link nav-link-custom {% if request.resolver_match.url_name == 'join_with_us' %}active{% endif %}">
-                Join With Us
-                </a>
-
-                <a href="{% url 'know_your_consignment' %}"
-                class="nav-item nav-link nav-link-custom {% if request.resolver_match.url_name == 'know_your_consignment' %}active{% endif %}">
-                Track Consignment
-                </a>
-
-            </div>
-
-            <a href="{% url 'contact' %}" class="btn btn-primary py-2 px-4 d-none d-lg-block" style="text-decoration:none;">
-    
-                <button class="btn-get-quote">
-                    Get A Quote
-
-                    <!-- TOP LIGHT LINE -->
-                    <span class="btn-get-quote-line-top"></span>
-
-                    <!-- BOTTOM LIGHT LINE -->
-                    <span class="btn-get-quote-line-bottom"></span>
-
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarCollapse"
+                        aria-controls="navbarCollapse"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
                 </button>
 
-            </a>
-
-
-
+                <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
+                    <ul class="navbar-nav navbar-nav-right">
+                        <li class="nav-item">
+                            <a href="{% url 'home' %}"
+                               class="nav-link nav-link-modern {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                                Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'about' %}"
+                               class="nav-link nav-link-modern {% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+                                About
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'service' %}"
+                               class="nav-link nav-link-modern {% if request.resolver_match.url_name == 'service' %}active{% endif %}">
+                                Services
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'join_with_us' %}"
+                               class="nav-link nav-link-modern {% if request.resolver_match.url_name == 'join_with_us' %}active{% endif %}">
+                                Partner
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'know_your_consignment' %}"
+                               class="nav-link nav-link-modern {% if request.resolver_match.url_name == 'know_your_consignment' %}active{% endif %}">
+                                Track
+                            </a>
+                        </li>
+                        <li class="nav-item ms-lg-2">
+                            <a href="{% url 'home' %}#quote" class="btn-cta-nav">
+                                Get A Quote
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </nav>
-    </div>
+    </header>
     <!-- Navbar End -->
 
     <main>
         {% block content %}{% endblock %}
     </main>
 
+    </div><!-- /.site-body -->
+
     <!-- Footer Start -->
-    <div class="main-footer">
-        <div class="row pt-4">
-            <div class="col-lg-7 col-md-6">
-                <div class="row">
-                    <div class="col-md-6 mb-5">
-                        <h3 class="footer-heading">
-                            Get In Touch
-                        </h3>
+    <footer class="site-footer" id="siteFooter">
+        <div class="footer-glow" aria-hidden="true"></div>
+        <div class="footer-road" aria-hidden="true">
+            <span class="footer-road__truck"><i class="fa fa-truck"></i></span>
+        </div>
 
-                        <p class="footer-text">
-                            <i class="fa fa-map-marker-alt me-2"></i>
-                            Plot No.1, Sai Managal, Co-Op. Housing Society, Jaitala, Nagpur-440036
-                        </p>
-                        <p class="footer-text">
-                            <i class="fa fa-phone-alt me-2"></i>+91 7758990533
-                        </p>
-                        <p class="footer-text">
-                            <i class="fa fa-envelope me-2"></i>deeplogisticsnagpur@gmail.com
-                        </p>
-
-                        <div class="social-icons-container">
-                            <a class="social-icon-link" href=""><i class="fab fa-twitter"></i></a>
-                            <a class="social-icon-link" href=""><i class="fab fa-facebook-f"></i></a>
-                            <a class="social-icon-link" href=""><i class="fab fa-linkedin-in"></i></a>
-                            <a class="social-icon-link" href=""><i class="fab fa-instagram"></i></a>
-                        </div>
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="{% url 'home' %}" class="footer-logo" aria-label="Deep Logistics home">
+                        <img src="{% static 'main/images/Main_logo.png' %}" alt="Deep Logistics" width="64" height="64" loading="lazy">
+                    </a>
+                    <p class="footer-tagline">Redefining time and trust across India.</p>
+                    <p class="footer-about">FTL, PTL, air, rail and surface freight with real-time support and end-to-end logistics management.</p>
+                    <div class="footer-cta">
+                        <a href="{% url 'home' %}#quote" class="footer-btn footer-btn--primary">Get A Quote</a>
+                        <a href="https://wa.me/917666161907?text=Hello%20Deep%20Logistics%2C%20I%20would%20like%20to%20discuss%20a%20shipment."
+                           class="footer-btn footer-btn--ghost" target="_blank" rel="noopener">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+                        </a>
                     </div>
-
-                    <div class="col-md-6 mb-5">
-                        <h3 class="footer-heading">
-                            Quick Links
-                        </h3>
-
-                        <div class="footer-links-group">
-                            <a href="{% url 'home' %}" class="footer-link">
-                                <i class="fa fa-angle-right me-2"></i>Home
-                            </a>
-
-                            <a href="{% url 'about' %}" class="footer-link">
-                                <i class="fa fa-angle-right me-2"></i>About Us
-                            </a>
-
-                            <a href="{% url 'service' %}" class="footer-link">
-                                <i class="fa fa-angle-right me-2"></i>Our Services
-                            </a>
-
-                            <a href="{% url 'join_with_us' %}" class="footer-link">
-                                <i class="fa fa-angle-right me-2"></i>Join With Us
-                            </a>
-
-                            <a href="{% url 'contact' %}" class="footer-link">
-                                <i class="fa fa-angle-right me-2"></i>Contact Us
-                            </a>
-                        </div>
+                    <!-- TODO: replace each # with the real profile link -->
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                     </div>
+                </div>
+
+                <nav class="footer-col" aria-label="Explore">
+                    <h3 class="footer-title">Explore</h3>
+                    <ul class="footer-list">
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'about' %}">About Us</a></li>
+                        <li><a href="{% url 'service' %}">Our Services</a></li>
+                        <li><a href="{% url 'know_your_consignment' %}">Track Consignment</a></li>
+                        <li><a href="{% url 'join_with_us' %}">Join With Us</a></li>
+                        <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-col" aria-label="Services">
+                    <h3 class="footer-title">Services</h3>
+                    <ul class="footer-list">
+                        <li><a href="{% url 'service' %}">Air Cargo</a></li>
+                        <li><a href="{% url 'service' %}">Train Cargo</a></li>
+                        <li><a href="{% url 'service' %}">Surface Transport</a></li>
+                        <li><a href="{% url 'service' %}">Cargo Storage</a></li>
+                        <li><a href="{% url 'service' %}">Third Party Logistics</a></li>
+                        <li><a href="{% url 'service' %}">Supply Chain Solutions</a></li>
+                    </ul>
+                </nav>
+
+                <div class="footer-col footer-contact">
+                    <h3 class="footer-title">Contact</h3>
+                    <ul class="footer-list footer-list--icons">
+                        <li>
+                            <i class="fa fa-map-marker-alt" aria-hidden="true"></i>
+                            <a href="https://www.google.com/maps/search/?api=1&amp;query=Plot+No.1+Sai+Mangal+Co-Op+Housing+Society+Jaitala+Nagpur+440036"
+                               target="_blank" rel="noopener">Plot No.1, Sai Mangal, Co-Op. Housing Society, Jaitala, Nagpur-440036</a>
+                        </li>
+                        <li>
+                            <i class="fa fa-phone-alt" aria-hidden="true"></i>
+                            <a href="tel:+917758990533">+91 7758990533</a>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            <a href="https://wa.me/917666161907" target="_blank" rel="noopener">+91 7666161907</a>
+                        </li>
+                        <li>
+                            <i class="fa fa-envelope" aria-hidden="true"></i>
+                            <a href="mailto:deeplogisticsnagpur@gmail.com">deeplogisticsnagpur@gmail.com</a>
+                        </li>
+                    </ul>
                 </div>
             </div>
 
-            <div class="col-lg-5 col-md-6 mb-5">
-                <h3 class="footer-heading">
-                    Newsletter
-                </h3>
-                <p class="footer-text">
-                    Stay updated with our latest news and offers in the logistics industry.
-                </p>
+            <div class="footer-wordmark" aria-hidden="true">DEEP LOGISTICS</div>
 
-                <div class="newsletter-input-group">
-                    <input type="text" placeholder="Your Email Address" class="newsletter-input">
-                    <button class="newsletter-button">
-                        Sign Up
-                    </button>
-                </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; {% now "Y" %} <strong>Deep Logistics</strong>. All rights reserved.</p>
             </div>
         </div>
-    </div>
-
-    <div class="bottom-footer">
-        <div class="row align-items-center">
-            <div class="col-lg-6 text-center text-md-start">
-                &copy; {% now "Y" %} <strong>Deep Logistics</strong>. All Rights Reserved.
-            </div>
-            <div class="col-lg-6 text-center text-md-end">
-                <a href="#" class="bottom-footer-link">Privacy</a>
-                <a href="#" class="bottom-footer-link">Terms</a>
-                <a href="#" class="bottom-footer-link">FAQs</a>
-                <a href="#" class="bottom-footer-link">Help</a>
-            </div>
-        </div>
-    </div>
-
+    </footer>
     <!-- Footer End -->
 
-
     <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+    <a href="#" class="back-to-top" aria-label="Back to top">
+        <i class="fa fa-angle-up" aria-hidden="true"></i>
+    </a>
 
+    <!-- Floating actions: WhatsApp chat (+ call on mobile) -->
+    <a href="tel:+917758990533" class="call-float" aria-label="Call Deep Logistics">
+        <i class="fa fa-phone-alt" aria-hidden="true"></i>
+    </a>
+    <a href="https://wa.me/917666161907?text=Hello%20Deep%20Logistics%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services."
+       class="wa-float" target="_blank" rel="noopener" aria-label="Chat with Deep Logistics on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        <span>Chat on WhatsApp</span>
+    </a>
 
     <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Placeholder for easing.min.js and waypoints.min.js - not adding external CDN for now -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
     <script src="{% static 'main/js/script.js' %}"></script>
 </body>
 

@@ -6,37 +6,23 @@
 {% block content %}
 
 <!-- HEADER START -->
-        <div class="jumbotron jumbotron-fluid mb-5" style="position:relative; overflow:hidden;">
-
-            <!-- Background Slides -->
-            <div class="bg-slide slide1"></div>
-            <div class="bg-slide slide2"></div>
-            <div class="bg-slide slide3"></div>
-            <div class="bg-slide slide4"></div>
-
-            <!-- Dark Overlay -->
-            <div class="jumbotron-overlay-dark"></div>
-
-            <!-- CONTENT -->
-            <div class="container text-center py-5" style="position:relative; z-index:2;">
-                <h1 class="text-white display-3">know your consignment & Track</h1>
-                <div class="d-inline-flex align-items-center text-white">
-                    <p class="m-0">
-                        <a class="text-white" href="{% url 'home' %}">Home</a>
-                    </p>
-                    <i class="fa fa-circle px-3"></i>
-                    <p class="m-0">Know Your Consignment</p>
-                </div>
-            </div>
-
+<div class="page-header mb-5">
+    <span class="bg-slide"></span>
+    <div class="page-header-overlay"></div>
+    <div class="container text-center py-4" style="position:relative;z-index:2;">
+        <h1 class="page-header-title">Know Your Consignment</h1>
+        <div class="page-header-breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <i class="fa fa-circle" style="font-size:6px;"></i>
+            <span>Track Consignment</span>
         </div>
+    </div>
+</div>
 <!-- HEADER END -->
 
-<!-- TRACKING + VIDEO SECTION -->
+<!-- TRACKING + VIDEO SECTION (original layout) -->
 <div class="container-fluid tracking-section">
     <div class="container">
-
-  
 
         <div class="row align-items-center">
 
@@ -46,7 +32,7 @@
                 <div class="tracking-form-card">
 
                     <h3 class="tracking-form-title">
-                        Track Your Consignment
+                        <i class="fa fa-search" style="color:var(--dl-primary);margin-right:8px;"></i>Track Your Consignment
                     </h3>
 
                     <p class="tracking-form-text">
@@ -56,15 +42,11 @@
                     <form id="tracking-form">
                         <div class="tracking-input-group">
                             <input type="text" placeholder="Enter Consignment Number" required
-                                class="tracking-input"
-                                onfocus="this.style.borderColor='#007bff'"
-                                onblur="this.style.borderColor='#e0e6ed'">
+                                class="tracking-input">
 
                             <button type="submit"
-                                class="tracking-button"
-                                onmouseover="this.style.opacity='0.9'"
-                                onmouseout="this.style.opacity='1'">
-                                Track
+                                class="tracking-button">
+                                <i class="fa fa-search" style="margin-right:6px;"></i>Track
                             </button>
                         </div>
                     </form>
@@ -81,27 +63,36 @@
                     <video autoplay muted loop playsinline class="tracking-video">
                         <source src="{% static 'main/videos/Video1.mp4' %}" type="video/mp4">
                     </video>
-
-                    <!-- VIDEO OVERLAY TEXT -->
-                    <!-- <div style="
-                        position:absolute;
-                        inset:0;
-                        background:linear-gradient(to bottom,rgba(0,0,0,0.2),rgba(0,0,0,0.5));
-                        display:flex;
-                        align-items:center;
-                        justify-content:center;
-                        color:white;
-                        text-align:center;
-                        padding:20px;
-                    ">
-                        <h2 style="font-weight:800;">
-                            Reliable • Fast • Nationwide
-                        </h2>
-                    </div> -->
                 </div>
 
             </div>
 
+        </div>
+    </div>
+</div>
+
+<!-- Trust Badges (NEW) -->
+<div class="container" data-animate style="padding-bottom:var(--space-2xl);">
+    <div class="trust-badges">
+        <div class="trust-badge">
+            <i class="fa fa-satellite-dish"></i>
+            <span>Real-time Tracking</span>
+        </div>
+        <div class="trust-badge">
+            <i class="fa fa-bolt"></i>
+            <span>Instant Updates</span>
+        </div>
+        <div class="trust-badge">
+            <i class="fa fa-headset"></i>
+            <span>24/7 Support</span>
+        </div>
+        <div class="trust-badge">
+            <i class="fa fa-shield-alt"></i>
+            <span>Secure Delivery</span>
+        </div>
+        <div class="trust-badge">
+            <i class="fa fa-clock"></i>
+            <span>On-Time Guarantee</span>
         </div>
     </div>
 </div>

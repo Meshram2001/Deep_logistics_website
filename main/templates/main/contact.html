@@ -5,62 +5,58 @@
 
 {% block content %}
     <!-- Header Start -->
-        <div class="jumbotron jumbotron-fluid mb-5" style="position:relative; overflow:hidden;">
-
-            <!-- Background Slides -->
-            <div class="bg-slide slide1"></div>
-            <div class="bg-slide slide2"></div>
-            <div class="bg-slide slide3"></div>
-            <div class="bg-slide slide4"></div>
-
-            <!-- Dark Overlay -->
-            <div class="jumbotron-overlay-dark"></div>
-
-            <!-- CONTENT -->
-            <div class="container text-center py-5" style="position:relative; z-index:2;">
-                <h1 class="text-white display-3">Contact</h1>
-                <div class="d-inline-flex align-items-center text-white">
-                    <p class="m-0">
-                        <a class="text-white" href="{% url 'home' %}">Home</a>
-                    </p>
-                    <i class="fa fa-circle px-3"></i>
-                    <p class="m-0">Contact</p>
-                </div>
+    <div class="page-header mb-5">
+        <span class="bg-slide"></span>
+        <div class="page-header-overlay"></div>
+        <div class="container text-center py-4" style="position:relative;z-index:2;">
+            <h1 class="page-header-title">Contact</h1>
+            <div class="page-header-breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <i class="fa fa-circle" style="font-size:6px;"></i>
+                <span>Contact</span>
             </div>
-
         </div>
+    </div>
     <!-- Header End -->
 
 
     <!-- Contact Start -->
-<div class="container" style="padding:40px 0; max-width:1200px; margin:auto;">
+<div class="container section-padding">
 
-    <!-- CONTACT HEADING -->
-    <h6 class="section-subheading">Contact Us</h6>
-    <h1 class="section-heading">Contact For Any Queries</h1>
+    <div data-animate>
+        <h6 class="section-subheading">Contact Us</h6>
+        <h1 class="section-heading">Contact For Any Queries</h1>
+    </div>
 
-    <!-- FLEX BOX -->
-    <div class="contact-form-layout">
+    <div class="contact-layout" data-animate data-animate-delay="100">
 
-        <!-- LEFT FORM -->
+        <!-- LEFT FORM (original layout) -->
         <div class="contact-form-container">
             <form id="contactForm">
                 {% csrf_token %}
 
-                <label class="form-label-custom">Your Name</label>
-                <input type="text" class="form-input-custom">
+                <label class="form-label-custom">
+                    <i class="fa fa-user" style="color:var(--dl-primary);margin-right:6px;"></i>Your Name
+                </label>
+                <input type="text" class="form-input-custom" placeholder="Enter your name">
 
-                <label class="form-label-custom">Your Email</label>
-                <input type="email" class="form-input-custom">
+                <label class="form-label-custom">
+                    <i class="fa fa-envelope" style="color:var(--dl-primary);margin-right:6px;"></i>Your Email
+                </label>
+                <input type="email" class="form-input-custom" placeholder="Enter your email">
 
-                <label class="form-label-custom">Subject</label>
-                <input type="text" class="form-input-custom">
+                <label class="form-label-custom">
+                    <i class="fa fa-tag" style="color:var(--dl-primary);margin-right:6px;"></i>Subject
+                </label>
+                <input type="text" class="form-input-custom" placeholder="Enter subject">
 
-                <label class="form-label-custom">Message</label>
-                <textarea rows="3" class="form-textarea-custom"></textarea>
+                <label class="form-label-custom">
+                    <i class="fa fa-comment" style="color:var(--dl-primary);margin-right:6px;"></i>Message
+                </label>
+                <textarea rows="3" class="form-textarea-custom" placeholder="Write your message here..."></textarea>
 
                 <button class="btn-form-submit">
-                    Send Message
+                    <i class="fa fa-paper-plane" style="margin-right:8px;"></i>Send Message
                 </button>
             </form>
         </div>
@@ -70,154 +66,135 @@
             <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18..."
                 class="map-iframe-custom"
-                allowfullscreen="">
+                allowfullscreen=""
+                title="Deep Logistics Location Map"
+                loading="lazy">
             </iframe>
         </div>
 
     </div>
 
-    <!-- ADDRESS SECTION BELOW FLEX -->
-<div class="contact-address-card">
+    <!-- ADDRESS SECTION (split into two cards) -->
+    <div class="address-cards-grid">
+        <div class="address-card-item" data-animate data-animate-delay="100">
+            <h4><i class="fa fa-map-marker-alt"></i> Registered Office</h4>
+            <div class="address-detail">
+                <i class="fa fa-map-pin"></i>
+                <span>Plot No.1, Sai Mangal, Co-Op. Housing Society, Jaitala, Nagpur-440036</span>
+            </div>
+            <div class="address-detail">
+                <i class="fa fa-phone-alt"></i>
+                <span>+91 7758990533</span>
+            </div>
+            <div class="address-detail">
+                <i class="fa fa-envelope"></i>
+                <span>deeplogisticsnagpur@gmail.com</span>
+            </div>
+        </div>
 
-    <!-- REGISTERED OFFICE -->
-    <div style="margin-bottom: 15px;">
-        <h4 class="address-title">
-            📍 Registered Office
-        </h4>
-
-        <p class="address-text">
-            Plot No.1, Sai Mangal, Co-Op. Housing Society, Jaitala, Nagpur-440036<br>
-            📞 <strong>+91 7758990533</strong> &nbsp;|&nbsp;
-            ✉️ <strong>deeplogisticsnagpur@gmail.com</strong>
-        </p>
-    </div>
-
-    <!-- DIVIDER -->
-    <div style="
-        height: 1px;
-        background: rgba(255,255,255,0.3);
-        margin: 15px 0;
-    "></div>
-
-    <!-- WADI OFFICE -->
-    <div>
-        <h4 class="address-title">
-            📍 Wadi Office
-        </h4>
-
-        <p class="address-text">
-            Plot 7, 1st Floor, Pande Layout, Khadgaon Road, Wadi, Nagpur-440023<br>
-            📞 <strong>+91 7758990534</strong>
-        </p>
+        <div class="address-card-item" data-animate data-animate-delay="200">
+            <h4><i class="fa fa-map-marker-alt"></i> Wadi Office</h4>
+            <div class="address-detail">
+                <i class="fa fa-map-pin"></i>
+                <span>Plot 7, 1st Floor, Pande Layout, Khadgaon Road, Wadi, Nagpur-440023</span>
+            </div>
+            <div class="address-detail">
+                <i class="fa fa-phone-alt"></i>
+                <span>+91 7758990534</span>
+            </div>
+        </div>
     </div>
 
 </div>
 
 
-</div>
-
-
-<!-- Cites Along with States -->
-
-
+<!-- Service Locations Grid (enhanced with pin icons) -->
 <div class="service-locations-section">
-
-    <h2 class="service-locations-title">
-        Our Service Locations
-    </h2>
+    <div data-animate>
+        <h6 class="section-subheading text-center" style="margin-bottom:8px;">
+            <i class="fa fa-map-marked-alt" style="margin-right:6px;"></i>Pan-India Presence
+        </h6>
+        <h2 class="service-locations-title">Our Service Locations</h2>
+    </div>
 
     <div class="service-locations-grid">
 
-        <!-- CARD TEMPLATE -->
-        <div class="location-card">
-
+        <div class="location-card" data-animate data-animate-delay="100">
             <div class="location-card-header">
-                MAHARASHTRA
+                <i class="fa fa-map-pin" style="margin-right:6px;"></i>MAHARASHTRA
             </div>
-
             <p class="location-card-text">
                 Ahmednagar<br>Akluj<br>Amravati<br>Akola<br>Barshi<br>Bhiwandi<br>Chandrapur<br>Jalgaon<br>Kolhapur<br>Latur<br>Mumbai<br>Nanded<br>Pandharpur<br>Pune<br>Phaltan<br>Satara City
             </p>
         </div>
 
-        <!-- CHATTISGARH -->
-        <div class="location-card">
+        <div class="location-card" data-animate data-animate-delay="150">
             <div class="location-card-header">
-                CHATTISGARH
+                <i class="fa fa-map-pin" style="margin-right:6px;"></i>CHATTISGARH
             </div>
             <p class="location-card-text">Raipur<br>Bilaspur<br>Bhilai<br>Durg</p>
         </div>
 
-        <!-- UTTAR PRADESH -->
-        <div class="location-card">
+        <div class="location-card" data-animate data-animate-delay="200">
             <div class="location-card-header">
-                UTTAR PRADESH
+                <i class="fa fa-map-pin" style="margin-right:6px;"></i>UTTAR PRADESH
             </div>
             <p class="location-card-text">UP Border<br>Meerut<br>Noida<br>Ghaziabad<br>Philkhua</p>
         </div>
 
-        <!-- DELHI & NCR -->
-        <div class="location-card">
+        <div class="location-card" data-animate data-animate-delay="250">
             <div class="location-card-header">
-                DELHI & NCR
+                <i class="fa fa-map-pin" style="margin-right:6px;"></i>DELHI & NCR
             </div>
             <p class="location-card-text">
                 Alipur<br>Narina<br>Karolbagh<br>Bawana<br>Mangolpuri<br>Gandhi Nagar<br>Shadara<br>Kashmere Gate<br>Wazirpur
             </p>
         </div>
 
-        <!-- HARYANA -->
-        <div class="location-card">
+        <div class="location-card" data-animate data-animate-delay="300">
             <div class="location-card-header">
-                HARYANA
+                <i class="fa fa-map-pin" style="margin-right:6px;"></i>HARYANA
             </div>
             <p class="location-card-text">Faridabad<br>Gurgaon<br>Panipat<br>Sonipat<br>Karnal</p>
         </div>
 
-        <!-- GUJARAT -->
-        <div class="location-card">
+        <div class="location-card" data-animate data-animate-delay="350">
             <div class="location-card-header">
-                GUJARAT
+                <i class="fa fa-map-pin" style="margin-right:6px;"></i>GUJARAT
             </div>
             <p class="location-card-text">Rajkot<br>Shapar<br>Matoda<br>Jamnagar<br>Junagadh<br>Morbi</p>
         </div>
 
-        <!-- PUNJAB -->
-        <div class="location-card">
+        <div class="location-card" data-animate data-animate-delay="400">
             <div class="location-card-header">
-                PUNJAB
+                <i class="fa fa-map-pin" style="margin-right:6px;"></i>PUNJAB
             </div>
             <p class="location-card-text">Ludhiana</p>
         </div>
 
-        <!-- Karnataka -->
-        <div class="location-card">
+        <div class="location-card" data-animate data-animate-delay="450">
             <div class="location-card-header">
-                Karnataka
+                <i class="fa fa-map-pin" style="margin-right:6px;"></i>KARNATAKA
             </div>
             <p class="location-card-text">Bangalore</p>
         </div>
 
-        <!-- Telengana -->
-        <div class="location-card">
+        <div class="location-card" data-animate data-animate-delay="500">
             <div class="location-card-header">
-                Telengana
+                <i class="fa fa-map-pin" style="margin-right:6px;"></i>TELANGANA
             </div>
-            <p class="location-card-text">Hydrabaad</p>
+            <p class="location-card-text">Hyderabad</p>
         </div>
 
-        <!-- Tamil Nadu -->
-        <div class="location-card">
+        <div class="location-card" data-animate data-animate-delay="550">
             <div class="location-card-header">
-                Tamil Nadu
+                <i class="fa fa-map-pin" style="margin-right:6px;"></i>TAMIL NADU
             </div>
             <p class="location-card-text">Chennai</p>
         </div>
 
     </div>
 </div>
-
-
 
     <!-- Contact End -->
 {% endblock %}

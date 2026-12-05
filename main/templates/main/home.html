@@ -1,261 +1,498 @@
 {% extends 'main/base.html' %}
 
-
 {% block title %}Welcome to Deep Logistics{% endblock %}
 
 {% block content %}
-
 {% load static %}
-    <!-- Header Start -->
 
-    
-<div class="jumbotron jumbotron-fluid mb-5">
-
-    <!-- Background Slides -->
-    <span class="bg-slide slide1"></span>
-    <span class="bg-slide slide2"></span>
-    <span class="bg-slide slide3"></span>
-    <span class="bg-slide slide4"></span>
-
-    <!-- Overlay -->
-    <div class="overlay"></div>
-
-    <!-- Blurred Background Image -->
-    <!-- <div style="
-        position: absolute;
-        inset: 0;
-        background-image: url('/static/main/images/Home1.jpg');
-        background-size: cover;
-        background-position: center;
-        filter: blur(8px);
-        transform: scale(1.1);
-        z-index: -2;
-    "></div> -->
-
-    <!-- Dark Gradient Overlay -->
-    <div class="jumbotron-overlay-gradient"></div>
-
-    <div class="container text-center py-5">
-
-    <h1 class="jumbotron-title">
-            Deep Logistics
-        </h1>
-
-        <h1 class="jumbotron-subtitle">
-            Redefining Time
-        </h1>
-
-
-        <p class="jumbotron-paragraph">
-            FLT and PLT Service Available All Over India
-        </p>
-
-        <!-- <div style="width: 100%; max-width: 600px; margin: auto;">
-
-            <form id="home-tracking-form" style="display: flex; width: 100%;">
-
-                <input type="text" id="home-tracking-id" 
-                       placeholder="Tracking Id"
-                       style="flex: 1;
-                              padding: 18px 20px;
-                              font-size: 18px; 
-                              border: 2px solid #ddd;
-                              border-right: none;
-                              border-radius: 10px 0 0 10px;
-                              outline: none;
-                              background: rgba(255,255,255,0.85);
-                              backdrop-filter: blur(2px);
-                            ">
-
-                <button type="submit"
-                        style="background: #ffc107; 
-                               color: #000; 
-                               font-size: 18px; 
-                               font-weight: 600;
-                               padding: 0 25px;
-                               border: none;
-                               border-radius: 0 10px 10px 0;
-                               cursor: pointer;
-                               white-space: nowrap;">
-                    Track & Trace
-                </button>
-
-            </form>
-
-        </div> -->
+    <!-- Hero Section -->
+    <div class="jumbotron jumbotron-fluid mb-5">
+        <span class="bg-slide"></span>
+        <div class="jumbotron-overlay"></div>
+        <!-- 3D truck + shipment scene (static/main/js/hero3d.js, model: static/main/models/truck_daf.glb).
+         Hidden unless WebGL is available. -->
+        <div class="hero-3d" aria-hidden="true" data-model="{% static 'main/models/truck_daf.glb' %}"><canvas id="hero3dCanvas"></canvas></div>
+        <div class="hero-routes" aria-hidden="true">
+            <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" focusable="false">
+                <path id="hero-route-a" class="hero-route-line" d="M-20 440 C 180 380, 340 470, 540 400 S 880 300, 1220 350"/>
+                <path id="hero-route-b" class="hero-route-line hero-route-line--accent" d="M-20 300 C 200 250, 380 330, 580 270 S 920 170, 1220 220"/>
+                <circle class="hero-route-pulse" cx="540" cy="400" r="10"/>
+                <circle class="hero-route-node" cx="540" cy="400" r="4"/>
+                <circle class="hero-route-pulse hero-route-pulse--late" cx="580" cy="270" r="10"/>
+                <circle class="hero-route-node" cx="580" cy="270" r="4"/>
+                <circle class="hero-route-dot" r="5">
+                    <animateMotion dur="16s" repeatCount="indefinite"><mpath href="#hero-route-a"/></animateMotion>
+                </circle>
+                <circle class="hero-route-dot hero-route-dot--accent" r="5">
+                    <animateMotion dur="20s" begin="-6s" repeatCount="indefinite"><mpath href="#hero-route-b"/></animateMotion>
+                </circle>
+            </svg>
+        </div>
+        <div class="jumbotron-inner">
+            <div class="hero-badge">Trusted Nationwide Logistics Partner</div>
+            <h1 class="jumbotron-title">Deep Logistics</h1>
+            <h2 class="jumbotron-subtitle">Redefining time and trust across India</h2>
+            <p class="jumbotron-paragraph">FTL • PTL • Air • Rail • Surface — secure, transparent delivery with real-time support and end-to-end logistics management.</p>
+            <div class="hero-cta-group">
+                <a href="{% url 'know_your_consignment' %}" class="btn btn-primary hero-cta-btn">
+                    <i class="fa fa-search" aria-hidden="true"></i> Track Shipment
+                </a>
+                <a href="#quote" class="btn btn-outline-light hero-cta-btn">
+                    <i class="fa fa-paper-plane" aria-hidden="true"></i> Get A Quote
+                </a>
+            </div>
+            <div class="hero-keypoints">
+                <span><strong>35+</strong> years experience</span>
+                <span><strong>250+</strong> fleet strength</span>
+                <span><strong>Pan-India</strong> coverage</span>
+            </div>
+        </div>
+        <!-- Scroll Down Indicator -->
+        <div class="scroll-indicator">
+            <i class="fa fa-chevron-down" aria-hidden="true"></i>
+        </div>
     </div>
-</div>
 
-    <!-- Header End -->
-
-<!-- Video section  -->
-
-<div class="video-section">
-
-<video autoplay muted loop playsinline>
-    <source src="/static/main/videos/Deep_Record.mp4" type="video/mp4">
-</video>
-
-
-<div class="video-overlay-content">
-
-    <h2 class="video-overlay-title">
-        Delivering Speed & Trust
-    </h2>
-
-    <p class="video-overlay-text">
-        Fast • Reliable • Nationwide Logistics
-    </p>
-
-</div>
-
-</div>
- 
-<!-- Video section end -->
- 
-<!-- Video section end -->
- 
-<!-- Video section end -->
-
-
-
-
-    <!-- About Start -->
-    <div class="container-fluid py-5">
+    <!-- Network: the video plays beside a panel whose state and city names follow the video (initNetworkSync in script.js).
+         All names are plain HTML, so they are readable by search engines even though the video itself is just pixels.
+         Segment times (data-start / data-end, in seconds) match Deep_Record.mp4. If the video is edited, update them. -->
+    <section class="video-showcase network" data-network>
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-5 pb-4 pb-lg-0 about-image-col">
-                    
-                    <img 
-                    class="img-fluid w-100 img-card-shadow" 
-                    src="static/main/images/Home_about.jpeg" 
-                    alt=""
+            <div class="network-head text-center" data-animate>
+                <h6 class="section-subheading">Our Network</h6>
+                <h1 class="section-heading">Our Offices Across India</h1>
+                <p>Fast, reliable, nationwide logistics. Follow the map to see the states and cities where we operate.</p>
+            </div>
+            <div class="network-grid">
+                <div class="video-section" data-video-frame>
+                    <video autoplay muted loop playsinline preload="metadata"
+                           poster="{% static 'main/videos/Deep_Record_poster.jpg' %}">
+                        <source src="{% static 'main/videos/Deep_Record_web.mp4' %}" type="video/mp4">
+                    </video>
+                    <div class="video-controls">
+                        <button type="button" class="video-btn" data-video-sound aria-pressed="false" aria-label="Turn sound on">
+                            <i class="fa fa-volume-xmark" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="video-btn" data-video-fullscreen aria-label="Watch full screen">
+                            <i class="fa fa-expand" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="network-panel">
+                    <div class="network-tabs" data-network-tabs role="group" aria-label="Jump to a state in the video"></div>
+                    <div class="network-cards">
+                        <article class="network-card" data-start="0" data-end="2" data-intro>
+                            <h3 class="network-card__title">India Network</h3>
+                            <p class="network-card__lede">Watch the map. As it moves across the country, each state and the locations of our offices appear here.</p>
+                        </article>
+                        <article class="network-card" data-start="2.0" data-end="7.5" data-state="Maharashtra">
+                            <h3 class="network-card__title">Maharashtra</h3>
+                            <ul class="network-card__cities">
+                                <li style="--i:0">Mumbai</li>
+                                <li style="--i:1">Bhiwandi</li>
+                                <li style="--i:2">Pune</li>
+                                <li style="--i:3">Ahmednagar</li>
+                                <li style="--i:4">Sambhaji Nagar</li>
+                                <li style="--i:5">Jalgaon</li>
+                                <li style="--i:6">Akola</li>
+                                <li style="--i:7">Amravati</li>
+                                <li style="--i:8">Chandrapur</li>
+                                <li style="--i:9">Nanded</li>
+                                <li style="--i:10">Latur</li>
+                                <li style="--i:11">Barshi</li>
+                                <li style="--i:12">Baramati</li>
+                                <li style="--i:13">Indapur</li>
+                                <li style="--i:14">Phaltan</li>
+                                <li style="--i:15">Akluj</li>
+                                <li style="--i:16">Pandharpur</li>
+                                <li style="--i:17">Solapur</li>
+                                <li style="--i:18">Satara</li>
+                                <li style="--i:19">Sangli</li>
+                                <li style="--i:20">Kolhapur</li>
+                            </ul>
+                        </article>
+                        <article class="network-card" data-start="7.5" data-end="12.0" data-state="Gujarat">
+                            <h3 class="network-card__title">Gujarat</h3>
+                            <ul class="network-card__cities">
+                                <li style="--i:0">Jamnagar</li>
+                                <li style="--i:1">Morbi</li>
+                                <li style="--i:2">Rajkot</li>
+                                <li style="--i:3">Shapar</li>
+                                <li style="--i:4">Junagadh</li>
+                                <li style="--i:5">Matoda</li>
+                            </ul>
+                        </article>
+                        <article class="network-card" data-start="12.0" data-end="16.5" data-state="Chhattisgarh">
+                            <h3 class="network-card__title">Chhattisgarh</h3>
+                            <ul class="network-card__cities">
+                                <li style="--i:0">Raipur</li>
+                                <li style="--i:1">Durg</li>
+                                <li style="--i:2">Bilaspur</li>
+                            </ul>
+                        </article>
+                        <article class="network-card" data-start="16.5" data-end="21.75" data-state="Delhi &amp; NCR">
+                            <h3 class="network-card__title">Delhi &amp; NCR</h3>
+                            <ul class="network-card__cities">
+                                <li style="--i:0">Bawana</li>
+                                <li style="--i:1">Alipur</li>
+                                <li style="--i:2">Mangolpuri</li>
+                                <li style="--i:3">Wazirpur</li>
+                                <li style="--i:4">Shahdara</li>
+                                <li style="--i:5">Kashmere Gate</li>
+                                <li style="--i:6">Sadar Bazar</li>
+                                <li style="--i:7">Kamla Market</li>
+                                <li style="--i:8">Naraina</li>
+                            </ul>
+                        </article>
+                        <article class="network-card" data-start="21.75" data-end="26.0" data-state="Haryana">
+                            <h3 class="network-card__title">Haryana</h3>
+                            <ul class="network-card__cities">
+                                <li style="--i:0">Karnal</li>
+                                <li style="--i:1">Panipat</li>
+                                <li style="--i:2">Sonipat</li>
+                                <li style="--i:3">Gurgaon</li>
+                                <li style="--i:4">Faridabad</li>
+                            </ul>
+                        </article>
+                        <article class="network-card" data-start="26.0" data-end="99" data-state="Punjab">
+                            <h3 class="network-card__title">Punjab</h3>
+                            <ul class="network-card__cities">
+                                <li style="--i:0">Ludhiana</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Trust Section -->
+    <div class="client-trust-section" data-animate>
+        <p class="client-trust-subheading">Trusted by Industry Leaders</p>
+        <div class="client-marquee">
+        <div class="client-logos-row client-marquee__track">
+            <img src="{% static 'main/images/tata_logo.png' %}" alt="Tata" loading="lazy">
+            <img src="{% static 'main/images/SAIL_Logo.png' %}" alt="SAIL" loading="lazy">
+            <img src="{% static 'main/images/LT_logo.png' %}" alt="L&T" loading="lazy">
+            <img src="{% static 'main/images/haldiram_logo.png' %}" alt="Haldiram" loading="lazy">
+            <img src="{% static 'main/images/narolac_logo.png' %}" alt="Narolac" loading="lazy">
+            <img src="{% static 'main/images/J&J_logo.png' %}" alt="J&J" loading="lazy">
+            <img src="{% static 'main/images/karamtara_logo.png' %}" alt="Karamtara" loading="lazy">
+            <img src="{% static 'main/images/IB_logo.png' %}" alt="IB" loading="lazy">
+        </div>
+        </div>
+    </div>
+
+    <!-- About Section (original layout) -->
+    <div class="container-fluid section-padding">
+        <div class="container">
+            <div class="section-row" data-animate>
+                <div class="section-image-wrapper">
+                    <img
+                        class="img-fluid w-100"
+                        src="{% static 'main/images/Home_about.jpeg' %}"
+                        alt="About Deep Logistics"
+                        loading="lazy"
                     >
                 </div>
-
-                <div class="col-lg-7">
-                    <h6 class="text-primary text-uppercase font-weight-bold">About Us</h6>
-                    <h1 class="mb-4">Trusted & Faster Logistics Service Provider</h1>
-                    <p class="mb-4">Deep Logistics traces its roots to a respected legacy in the construction sector of over 35 years. From this strong foundation of trust and quality, we have evolved into an independent, professionally managed logistics organization, committed to reliability, transparency, and excellence.</p>
-                    <a href="{% url 'about' %}" class="btn btn-primary mt-2 py-2 px-4">Learn More</a>
+                <div class="section-content">
+                    <h6 class="section-subheading">About Us</h6>
+                    <h1 class="mb-3">Trusted & Faster Logistics Service Provider</h1>
+                    <p class="scrub-text mb-4">Deep Logistics traces its roots to a respected legacy in the construction sector of over 35 years. From this strong foundation of trust and quality, we have evolved into an independent, professionally managed logistics organization, committed to reliability, transparency, and excellence.</p>
+                    <a href="{% url 'about' %}" class="btn btn-primary mt-2">Learn More</a>
                 </div>
             </div>
         </div>
     </div>
-    <!-- About End -->
 
-
-    <!-- Features Start -->
-    <div class="container-fluid bg-light my-5">
+    <!-- Features Section (original layout, enhanced with numbered list) -->
+    <div class="container-fluid bg-light section-padding">
         <div class="container">
-            <div class="row align-items-center">
-               <div class="col-lg-5">
-                <img 
-                    class="img-fluid w-100 img-card-shadow" 
-                    src="static/main/images/Home_about1.jpg" 
-                    alt=""
-                >
+            <div class="section-row row-reverse" data-animate>
+                <div class="section-image-wrapper">
+                    <img
+                        class="img-fluid w-100"
+                        src="{% static 'main/images/Home_about1.jpg' %}"
+                        alt="Why choose Deep Logistics"
+                        loading="lazy"
+                    >
                 </div>
-
-                <div class="col-lg-7 py-5 py-lg-0">
-                    <h6 class="text-primary text-uppercase font-weight-bold">Why Choose Us</h6>
-                    <h1 class="mb-4">Faster, Safe and Trusted Logistics Services</h1>
+                <div class="section-content">
+                    <h6 class="section-subheading">Why Choose Us</h6>
+                    <h1 class="mb-3">Faster, Safe and Trusted Logistics Services</h1>
                     <p class="mb-4">With a strong presence in Maharashtra, North India, and Chhattisgarh, and a modern fleet of over 250 vehicles, we cater to diverse customer segments with tailored strategies. Our technology-driven operations allow us to manage end-to-end logistics with precision.</p>
-                    <ul class="list-inline">
-                        <li><h6><i class="far fa-dot-circle text-primary me-3"></i>Best In Industry</h6></li>
-                        <li><h6><i class="far fa-dot-circle text-primary me-3"></i>Emergency Services</h6></li>
-                        <li><h6><i class="far fa-dot-circle text-primary me-3"></i>24/7 Customer Support</h6></li>
+                    <ul class="numbered-feature-list">
+                        <li><h6>Best In Industry</h6></li>
+                        <li><h6>Emergency Services</h6></li>
+                        <li><h6>24/7 Customer Support</h6></li>
+                        <li><h6>Pan-India Coverage</h6></li>
                     </ul>
-                    <a href="{% url 'about' %}" class="btn btn-primary mt-3 py-2 px-4">Learn More</a>
+                    <a href="{% url 'about' %}" class="btn btn-primary mt-3">Learn More</a>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Features End -->
 
-
-    <!-- Services Start -->
-    <div class="container-fluid" style="padding-top: 70px; background: white">
-    <div class="container">
-
-        <!-- Heading -->
-        <div class="text-center" style="margin-bottom: 40px;">
-            <h6 class="section-subheading">Our Services</h6>
-            <h1 class="section-heading">Best Logistics Services</h1>
+    <!-- Route Timeline: the truck travels the line as you scroll (script.js) -->
+    <div class="route-section">
+        <div class="container">
+            <div class="route-head" data-animate>
+                <h2 class="route-title">From booking to doorstep</h2>
+                <p class="route-lede">Four steps, one accountable team. Follow your cargo the whole way.</p>
+            </div>
+            <div class="route" data-route>
+                <div class="route-track" aria-hidden="true">
+                    <span class="route-track__fill"></span>
+                    <span class="route-truck"><i class="fa fa-truck"></i></span>
+                </div>
+                <ol class="route-steps">
+                    <li class="route-step">
+                        <span class="route-step__dot"><i class="fa fa-file-signature" aria-hidden="true"></i></span>
+                        <h3 class="route-step__title">Book your cargo</h3>
+                        <p class="route-step__text">Share pickup, drop and load details. We confirm the quote and the vehicle.</p>
+                    </li>
+                    <li class="route-step">
+                        <span class="route-step__dot"><i class="fa fa-box" aria-hidden="true"></i></span>
+                        <h3 class="route-step__title">We pick up</h3>
+                        <p class="route-step__text">Our fleet collects from your door, with load checks before departure.</p>
+                    </li>
+                    <li class="route-step">
+                        <span class="route-step__dot"><i class="fa fa-route" aria-hidden="true"></i></span>
+                        <h3 class="route-step__title">In transit</h3>
+                        <p class="route-step__text">By road, rail or air, with status updates you can track online.</p>
+                    </li>
+                    <li class="route-step">
+                        <span class="route-step__dot"><i class="fa fa-circle-check" aria-hidden="true"></i></span>
+                        <h3 class="route-step__title">Delivered</h3>
+                        <p class="route-step__text">Secure, on-time delivery to the consignee, confirmed back to you.</p>
+                    </li>
+                </ol>
+            </div>
         </div>
+    </div>
 
-        <div class="row">
-
-            <!-- Service Card -->
-            <div class="col-lg-3 col-md-6 text-center mb-5">
-                <div class="service-card">
+    <!-- Services Section (original grid layout) -->
+    <div class="container-fluid section-padding" style="background:white">
+        <div class="container">
+            <div class="text-center mb-4" data-animate>
+                <h6 class="section-subheading">Our Services</h6>
+                <h1 class="section-heading">Best Logistics Services</h1>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-animate data-animate-delay="100">
                     <div class="service-card-icon-container gradient-air-cargo">
                         <i class="fa fa-plane service-card-icon"></i>
                         <h6 class="service-card-title">Air Cargo</h6>
                     </div>
-                    <p class="service-card-text">
-                        Fast and secure air cargo for time-sensitive deliveries.
-                    </p>
-                    <a href="{% url 'service' %}" class="service-card-link">
-                        Read More →
-                    </a>
+                    <p class="service-card-text">Fast and secure air cargo for time-sensitive deliveries.</p>
+                    <a href="{% url 'service' %}" class="service-card-link">Read More &rarr;</a>
                 </div>
-            </div>
-
-            <!-- Ocean Freight -->
-            <div class="col-lg-3 col-md-6 text-center mb-5">
-                <div class="service-card">
+                <div class="service-card" data-animate data-animate-delay="200">
                     <div class="service-card-icon-container gradient-train-cargo">
-                        <i class="fa fa-2x fa-train service-card-icon"></i>
+                        <i class="fa fa-train service-card-icon"></i>
                         <h6 class="service-card-title">Train Cargo</h6>
                     </div>
-                    <p class="service-card-text">
-                        Cost-effective train cargo solutions for bulk cargo.
-                    </p>
-                    <a href="{% url 'service' %}" class="service-card-link">
-                        Read More →
-                    </a>
+                    <p class="service-card-text">Cost-effective train cargo solutions for bulk cargo.</p>
+                    <a href="{% url 'service' %}" class="service-card-link">Read More &rarr;</a>
                 </div>
-            </div>
-
-            <!-- Land Transport -->
-            <div class="col-lg-3 col-md-6 text-center mb-5">
-                <div class="service-card">
+                <div class="service-card" data-animate data-animate-delay="300">
                     <div class="service-card-icon-container gradient-surface-transport">
                         <i class="fa fa-truck service-card-icon"></i>
                         <h6 class="service-card-title">Surface Transport</h6>
                     </div>
-                    <p class="service-card-text">
-                        Reliable and efficient road transportation for FTL and PTL.
-                    </p>
-                    <a href="{% url 'service' %}" class="service-card-link">
-                        Read More →
-                    </a>
+                    <p class="service-card-text">Reliable and efficient road transportation for FTL and PTL.</p>
+                    <a href="{% url 'service' %}" class="service-card-link">Read More &rarr;</a>
                 </div>
-            </div>
-
-            <!-- Cargo Storage -->
-            <div class="col-lg-3 col-md-6 text-center mb-5">
-                <div class="service-card">
+                <div class="service-card" data-animate data-animate-delay="400">
                     <div class="service-card-icon-container gradient-cargo-storage">
                         <i class="fa fa-store service-card-icon"></i>
                         <h6 class="service-card-title">Cargo Storage</h6>
                     </div>
-                    <p class="service-card-text">
-                        Secure warehousing and distribution services.
-                    </p>
-                    <a href="{% url 'service' %}" class="service-card-link">
-                        Read More →
-                    </a>
+                    <p class="service-card-text">Secure warehousing and distribution services.</p>
+                    <a href="{% url 'service' %}" class="service-card-link">Read More &rarr;</a>
                 </div>
             </div>
-
         </div>
     </div>
-</div>
 
-    <!-- Services End -->
+    <!-- Fleet Section -->
+    <!-- NOTE: vehicle classes and capacities below are typical industry ranges used as a starting point.
+         Edit the names, capacities and body types to match the real Deep Logistics fleet. -->
+    <div class="container-fluid section-padding fleet-section">
+        <div class="container">
+            <div class="text-center mb-4" data-animate>
+                <h6 class="section-subheading">Our Fleet</h6>
+                <h1 class="section-heading">The Right Vehicle for Every Load</h1>
+                <p class="fleet-lede">250+ vehicles across the network, from last-mile mini trucks to heavy-haul trailers.</p>
+            </div>
+            <div class="fleet-grid">
+                <article class="fleet-card" data-animate data-animate-delay="100">
+                    <span class="fleet-card__icon"><i class="fa fa-truck-pickup" aria-hidden="true"></i></span>
+                    <h3 class="fleet-card__name">Mini Truck</h3>
+                    <p class="fleet-card__capacity">Up to 1 tonne</p>
+                    <p class="fleet-card__meta">Open or closed body. Best for city and last-mile deliveries.</p>
+                    <a href="#quote" class="fleet-card__cta" data-vehicle="Mini Truck">Request this vehicle &rarr;</a>
+                </article>
+                <article class="fleet-card" data-animate data-animate-delay="200">
+                    <span class="fleet-card__icon"><i class="fa fa-truck" aria-hidden="true"></i></span>
+                    <h3 class="fleet-card__name">Light Truck</h3>
+                    <p class="fleet-card__capacity">Up to 4 tonnes</p>
+                    <p class="fleet-card__meta">Open or closed body. Best for intercity parcel and FMCG loads.</p>
+                    <a href="#quote" class="fleet-card__cta" data-vehicle="Light Truck">Request this vehicle &rarr;</a>
+                </article>
+                <article class="fleet-card" data-animate data-animate-delay="300">
+                    <span class="fleet-card__icon"><i class="fa fa-truck-moving" aria-hidden="true"></i></span>
+                    <h3 class="fleet-card__name">Heavy Truck</h3>
+                    <p class="fleet-card__capacity">Up to 16 tonnes</p>
+                    <p class="fleet-card__meta">Open, closed or container. Best for industrial and full truck loads.</p>
+                    <a href="#quote" class="fleet-card__cta" data-vehicle="Heavy Truck">Request this vehicle &rarr;</a>
+                </article>
+                <article class="fleet-card" data-animate data-animate-delay="400">
+                    <span class="fleet-card__icon"><i class="fa fa-trailer" aria-hidden="true"></i></span>
+                    <h3 class="fleet-card__name">Trailer</h3>
+                    <p class="fleet-card__capacity">Up to 30 tonnes</p>
+                    <p class="fleet-card__meta">Flatbed or container. Best for long-haul, heavy and oversized cargo.</p>
+                    <a href="#quote" class="fleet-card__cta" data-vehicle="Trailer">Request this vehicle &rarr;</a>
+                </article>
+            </div>
+        </div>
+    </div>
 
-    <!-- Note: Blog section from template is omitted as there is no blog functionality yet. -->
+    <!-- Stats Section (NEW — animated counters) -->
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item" data-animate data-animate-delay="100">
+                <i class="fa fa-award stat-icon"></i>
+                <div class="stat-number"><span data-count-to="35" data-count-suffix="+">0</span></div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item" data-animate data-animate-delay="200">
+                <i class="fa fa-truck stat-icon"></i>
+                <div class="stat-number"><span data-count-to="250" data-count-suffix="+">0</span></div>
+                <div class="stat-label">Vehicles Fleet</div>
+            </div>
+            <div class="stat-item" data-animate data-animate-delay="300">
+                <i class="fa fa-smile stat-icon"></i>
+                <div class="stat-number"><span data-count-to="1000" data-count-suffix="+">0</span></div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-item" data-animate data-animate-delay="400">
+                <i class="fa fa-map-marked-alt stat-icon"></i>
+                <div class="stat-number"><span data-count-to="10" data-count-suffix="+">0</span></div>
+                <div class="stat-label">States Covered</div>
+            </div>
+        </div>
+    </div>
 
+    <!-- Quote Section: details are sent to WhatsApp (see initQuoteForm in script.js) -->
+    <section class="quote-section" id="quote">
+        <div class="container">
+            <div class="quote-grid">
+                <div class="quote-intro" data-animate>
+                    <h6 class="section-subheading">Get A Quote</h6>
+                    <h1 class="section-heading quote-title">Tell us the route and the load</h1>
+                    <p>Fill in a few details and your request opens in WhatsApp, ready to send to our team.</p>
+                    <ul class="quote-points">
+                        <li><i class="fa fa-circle-check" aria-hidden="true"></i><span>Takes under a minute, no sign-up</span></li>
+                        <li><i class="fa fa-circle-check" aria-hidden="true"></i><span>Your details go straight to the Deep Logistics team</span></li>
+                        <li><i class="fa fa-circle-check" aria-hidden="true"></i><span>Prefer to talk? Call <a href="tel:+917758990533">+91 7758990533</a></span></li>
+                    </ul>
+                </div>
+                <div class="quote-card" data-animate data-animate-delay="150">
+                    <form id="quoteForm" class="quote-form" novalidate>
+                        <div class="quote-row">
+                            <div class="quote-field">
+                                <label for="qName">Your name</label>
+                                <input id="qName" name="name" type="text" autocomplete="name" placeholder="Full name" required>
+                                <p class="quote-error" data-error-for="name" aria-live="polite"></p>
+                            </div>
+                            <div class="quote-field">
+                                <label for="qPhone">Phone number</label>
+                                <input id="qPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required>
+                                <p class="quote-error" data-error-for="phone" aria-live="polite"></p>
+                            </div>
+                        </div>
+                        <div class="quote-row">
+                            <div class="quote-field">
+                                <label for="qPickup">Pickup city</label>
+                                <input id="qPickup" name="pickup" type="text" autocomplete="off" placeholder="e.g. Nagpur" required>
+                                <p class="quote-error" data-error-for="pickup" aria-live="polite"></p>
+                            </div>
+                            <div class="quote-field">
+                                <label for="qDrop">Drop city</label>
+                                <input id="qDrop" name="drop" type="text" autocomplete="off" placeholder="e.g. Delhi" required>
+                                <p class="quote-error" data-error-for="drop" aria-live="polite"></p>
+                            </div>
+                        </div>
+                        <div class="quote-row">
+                            <div class="quote-field">
+                                <label for="qLoad">Type of load</label>
+                                <select id="qLoad" name="load" required>
+                                    <option value="">Select load type</option>
+                                    <option>General cargo</option>
+                                    <option>FMCG / consumer goods</option>
+                                    <option>Industrial / machinery</option>
+                                    <option>Steel / metal</option>
+                                    <option>Agriculture</option>
+                                    <option>Household goods</option>
+                                    <option>Other</option>
+                                </select>
+                                <p class="quote-error" data-error-for="load" aria-live="polite"></p>
+                            </div>
+                            <div class="quote-field">
+                                <label for="qWeight">Approx. weight</label>
+                                <input id="qWeight" name="weight" type="text" autocomplete="off" placeholder="e.g. 8 tonnes">
+                                <p class="quote-error" aria-hidden="true"></p>
+                            </div>
+                        </div>
+                        <div class="quote-field">
+                            <label for="qVehicle">Vehicle type</label>
+                            <select id="qVehicle" name="vehicle">
+                                <option>Not sure, suggest one</option>
+                                <option>Mini Truck</option>
+                                <option>Light Truck</option>
+                                <option>Heavy Truck</option>
+                                <option>Trailer</option>
+                            </select>
+                        </div>
+                        <div class="quote-field">
+                            <label for="qNotes">Anything else? (optional)</label>
+                            <textarea id="qNotes" name="notes" rows="3" maxlength="500" placeholder="Pickup date, special handling, etc."></textarea>
+                        </div>
+                        <button type="submit" class="quote-submit">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Send quote request on WhatsApp
+                        </button>
+                        <p class="quote-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <div class="cta-content" data-animate>
+            <h2 class="cta-heading">Ready to Move Your Cargo?</h2>
+            <p class="cta-text">Get a free quote for your logistics needs. Our team is ready to provide tailored solutions for businesses across India.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/917666161907?text=Hello%20Deep%20Logistics%2C%20I%20would%20like%20to%20discuss%20a%20shipment." target="_blank" rel="noopener" class="cta-btn cta-btn--white">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp
+                </a>
+                <a href="{% url 'know_your_consignment' %}" class="cta-btn cta-btn--outline-white">
+                    <i class="fa fa-search" aria-hidden="true"></i> Track Shipment
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 3D hero: Three.js is pinned to r160 and loaded as an ES module. If it fails to load,
+         the photo hero stays in place. -->
+    <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      } }
+    </script>
+    <script type="module" src="{% static 'main/js/hero3d.js' %}"></script>
 {% endblock %}

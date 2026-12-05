@@ -4,530 +4,170 @@
 {% block title %}Our Services{% endblock %}
 
 {% block content %}
-    <!-- Header Start (from provided template) -->
-        <div class="jumbotron jumbotron-fluid mb-5" style="position:relative; overflow:hidden;">
-
-            <!-- Background Slides -->
-            <div class="bg-slide slide1"></div>
-            <div class="bg-slide slide2"></div>
-            <div class="bg-slide slide3"></div>
-            <div class="bg-slide slide4"></div>
-
-            <!-- Dark Overlay -->
-            <div style="
-                position:absolute;
-                inset:0;
-                background:rgba(0,0,0,0.55);
-                z-index:1;
-            "></div>
-
-            <!-- CONTENT -->
-            <div class="container text-center py-5" style="position:relative; z-index:2;">
-                <h1 class="text-white display-3">Service</h1>
-                <div class="d-inline-flex align-items-center text-white">
-                    <p class="m-0">
-                        <a class="text-white" href="{% url 'home' %}">Home</a>
-                    </p>
-                    <i class="fa fa-circle px-3"></i>
-                    <p class="m-0">Services</p>
-                </div>
+    <!-- Header Start -->
+    <div class="page-header mb-5">
+        <span class="bg-slide"></span>
+        <div class="page-header-overlay"></div>
+        <div class="container text-center py-4" style="position:relative;z-index:2;">
+            <h1 class="page-header-title">Service</h1>
+            <div class="page-header-breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <i class="fa fa-circle" style="font-size:6px;"></i>
+                <span>Services</span>
             </div>
-
         </div>
+    </div>
     <!-- Header End -->
 
 
-    <!-- Services Start (from provided template) -->
-    <div class="container-fluid pt-5">
+    <!-- Services Start (original grid) -->
+    <div class="container-fluid section-padding">
     <div class="container">
 
-        <div class="text-center pb-2">
-            <h6 style="color:#007bff; text-transform: uppercase; font-weight: bold; letter-spacing: 1px;">
-                Our Services
-            </h6>
-            <h1 style="margin-bottom: 40px;">Best Logistic Services</h1>
+        <div class="text-center mb-4" data-animate>
+            <h6 class="section-subheading">Our Services</h6>
+            <h1 class="section-heading">Best Logistic Services</h1>
         </div>
 
-        <div class="row pb-3">
+        <div class="services-grid">
 
-            <!-- SERVICE CARD TEMPLATE - REPEATED FOR ALL 8 SERVICES -->
-            <!-- CARD 1: AIR FREIGHT -->
-            <div class="col-lg-3 col-md-6 text-center mb-5">
-                <div style="
-                    background: #ffffff;
-                    padding: 25px;
-                    border-radius: 18px;
-                    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-                    transition: 0.4s ease;
-                    cursor: pointer;
-                "
-                onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 18px 35px rgba(0,0,0,0.28)'"
-                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'">
-
-                    <div style="
-                        background: #007bff;
-                        padding: 20px;
-                        border-radius: 12px;
-                        margin-bottom: 20px;
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                    ">
-                        <i class="fa fa-2x fa-plane" style="color:white;"></i>
-                    </div>
-
-                    <h6 style="font-weight:bold;">Air Cargo</h6>
-                    <p>Fast and secure air cargo for time-sensitive deliveries across India.</p>
-                    <a href="{% url 'service' %}" style="border-bottom:1px solid #007bff; text-decoration:none;">Read More</a>
-
+            <!-- CARD 1: AIR CARGO -->
+            <div class="service-card" data-animate data-animate-delay="100">
+                <div class="service-card-icon-container gradient-air-cargo">
+                    <i class="fa fa-plane service-card-icon"></i>
+                    <h6 class="service-card-title">Air Cargo</h6>
                 </div>
+                <p class="service-card-text">Fast and secure air cargo for time-sensitive deliveries across India.</p>
+                <a href="{% url 'service' %}" class="service-card-link">Read More &rarr;</a>
             </div>
 
-            <!-- CARD 2: OCEAN FREIGHT -->
-            <div class="col-lg-3 col-md-6 text-center mb-5">
-                <div style="
-                    background: #ffffff;
-                    padding: 25px;
-                    border-radius: 18px;
-                    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-                    transition: 0.4s ease;
-                    cursor: pointer;
-                "
-                onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 18px 35px rgba(0,0,0,0.28)'"
-                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'">
-
-                    <div style="
-                        background: #007bff;
-                        padding: 20px;
-                        border-radius: 12px;
-                        margin-bottom: 20px;
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                    ">
-                        <i class="fa fa-2x fa-train" style="color:white;"></i>
-
-                    </div>
-
-                    <h6 style="font-weight:bold;">Train cargo</h6>
-                    <p>Cost-effective Train cargo solutions for bulk cargo movement.</p>
-                    <a href="{% url 'service' %}" style="border-bottom:1px solid #007bff; text-decoration:none;">Read More</a>
-
+            <!-- CARD 2: TRAIN CARGO -->
+            <div class="service-card" data-animate data-animate-delay="200">
+                <div class="service-card-icon-container gradient-train-cargo">
+                    <i class="fa fa-train service-card-icon"></i>
+                    <h6 class="service-card-title">Train Cargo</h6>
                 </div>
+                <p class="service-card-text">Cost-effective train cargo solutions for bulk cargo movement.</p>
+                <a href="{% url 'service' %}" class="service-card-link">Read More &rarr;</a>
             </div>
 
-            <!-- CARD 3: LAND TRANSPORT -->
-            <div class="col-lg-3 col-md-6 text-center mb-5">
-                <div style="
-                    background: #ffffff;
-                    padding: 25px;
-                    border-radius: 18px;
-                    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-                    transition: 0.4s ease;
-                    cursor: pointer;
-                "
-                onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 18px 35px rgba(0,0,0,0.28)'"
-                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'">
-
-                    <div style="
-                        background: #007bff;
-                        padding: 20px;
-                        border-radius: 12px;
-                        margin-bottom: 20px;
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                    ">
-                        <i class="fa fa-2x fa-truck" style="color:white;"></i>
-                    </div>
-
-                    <h6 style="font-weight:bold;">Surface Transport</h6>
-                    <p>Reliable and efficient road and rail transportation for FTL and PTL.</p>
-                    <a href="{% url 'service' %}" style="border-bottom:1px solid #007bff; text-decoration:none;">Read More</a>
-
+            <!-- CARD 3: SURFACE TRANSPORT -->
+            <div class="service-card" data-animate data-animate-delay="300">
+                <div class="service-card-icon-container gradient-surface-transport">
+                    <i class="fa fa-truck service-card-icon"></i>
+                    <h6 class="service-card-title">Surface Transport</h6>
                 </div>
+                <p class="service-card-text">Reliable and efficient road transportation for FTL and PTL.</p>
+                <a href="{% url 'service' %}" class="service-card-link">Read More &rarr;</a>
             </div>
 
             <!-- CARD 4: CARGO STORAGE -->
-            <div class="col-lg-3 col-md-6 text-center mb-5">
-                <div style="
-                    background: #ffffff;
-                    padding: 25px;
-                    border-radius: 18px;
-                    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-                    transition: 0.4s ease;
-                    cursor: pointer;
-                "
-                onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 18px 35px rgba(0,0,0,0.28)'"
-                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'">
-
-                    <div style="
-                        background: #007bff;
-                        padding: 20px;
-                        border-radius: 12px;
-                        margin-bottom: 20px;
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                    ">
-                        <i class="fa fa-2x fa-store" style="color:white;"></i>
-                    </div>
-
-                    <h6 style="font-weight:bold;">Cargo Storage</h6>
-                    <p>Secure warehousing and distribution services for all types of products.</p>
-                    <a href="{% url 'service' %}" style="border-bottom:1px solid #007bff; text-decoration:none;">Read More</a>
-
+            <div class="service-card" data-animate data-animate-delay="400">
+                <div class="service-card-icon-container gradient-cargo-storage">
+                    <i class="fa fa-store service-card-icon"></i>
+                    <h6 class="service-card-title">Cargo Storage</h6>
                 </div>
+                <p class="service-card-text">Secure warehousing and distribution services for all types of products.</p>
+                <a href="{% url 'service' %}" class="service-card-link">Read More &rarr;</a>
             </div>
 
             <!-- CARD 5: THIRD PARTY LOGISTICS -->
-            <div class="col-lg-3 col-md-6 text-center mb-5">
-                <div style="
-                    background: #ffffff;
-                    padding: 25px;
-                    border-radius: 18px;
-                    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-                    transition: 0.4s ease;
-                    cursor: pointer;
-                "
-                onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 18px 35px rgba(0,0,0,0.28)'"
-                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'">
-
-                    <div style="
-                        background: #007bff;
-                        padding: 20px;
-                        border-radius: 12px;
-                        margin-bottom: 20px;
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                    ">
-                        <i class="fa fa-2x fa-users" style="color:white;"></i>
-                    </div>
-
-                    <h6 style="font-weight:bold;">Third Party Logistics</h6>
-                    <p>Comprehensive 3PL solutions for optimized supply chain management.</p>
-                    <a href="{% url 'service' %}" style="border-bottom:1px solid #007bff; text-decoration:none;">Read More</a>
-
+            <div class="service-card" data-animate data-animate-delay="500">
+                <div class="service-card-icon-container">
+                    <i class="fa fa-users service-card-icon"></i>
+                    <h6 class="service-card-title">Third Party Logistics</h6>
                 </div>
+                <p class="service-card-text">Comprehensive 3PL solutions for optimized supply chain management.</p>
+                <a href="{% url 'service' %}" class="service-card-link">Read More &rarr;</a>
             </div>
 
             <!-- CARD 6: SUPPLY CHAIN SOLUTIONS -->
-            <div class="col-lg-3 col-md-6 text-center mb-5">
-                <div style="
-                    background: #ffffff;
-                    padding: 25px;
-                    border-radius: 18px;
-                    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-                    transition: 0.4s ease;
-                    cursor: pointer;
-                "
-                onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 18px 35px rgba(0,0,0,0.28)'"
-                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'">
-
-                    <div style="
-                        background: #007bff;
-                        padding: 20px;
-                        border-radius: 12px;
-                        margin-bottom: 20px;
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                    ">
-                        <i class="fa fa-2x fa-globe" style="color:white;"></i>
-                    </div>
-
-                    <h6 style="font-weight:bold;">Supply Chain Solutions</h6>
-                    <p>Integrated supply chain management for seamless operations and efficiency.</p>
-                    <a href="{% url 'service' %}" style="border-bottom:1px solid #007bff; text-decoration:none;">Read More</a>
-
+            <div class="service-card" data-animate data-animate-delay="600">
+                <div class="service-card-icon-container">
+                    <i class="fa fa-globe service-card-icon"></i>
+                    <h6 class="service-card-title">Supply Chain Solutions</h6>
                 </div>
+                <p class="service-card-text">Integrated supply chain management for seamless operations and efficiency.</p>
+                <a href="{% url 'service' %}" class="service-card-link">Read More &rarr;</a>
             </div>
 
             <!-- CARD 7: HOUSEHOLD GOODS -->
-            <div class="col-lg-3 col-md-6 text-center mb-5">
-                <div style="
-                    background: #ffffff;
-                    padding: 25px;
-                    border-radius: 18px;
-                    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-                    transition: 0.4s ease;
-                    cursor: pointer;
-                "
-                onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 18px 35px rgba(0,0,0,0.28)'"
-                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'">
-
-                    <div style="
-                        background: #007bff;
-                        padding: 20px;
-                        border-radius: 12px;
-                        margin-bottom: 20px;
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                    ">
-                        <i class="fa fa-2x fa-home" style="color:white;"></i>
-                    </div>
-
-                    <h6 style="font-weight:bold;">Household Goods Carrier</h6>
-                    <p>Safe and reliable transportation for household goods and personal effects.</p>
-                    <a href="{% url 'service' %}" style="border-bottom:1px solid #007bff; text-decoration:none;">Read More</a>
-
+            <div class="service-card" data-animate data-animate-delay="700">
+                <div class="service-card-icon-container">
+                    <i class="fa fa-home service-card-icon"></i>
+                    <h6 class="service-card-title">Household Goods Carrier</h6>
                 </div>
+                <p class="service-card-text">Safe and reliable transportation for household goods and personal effects.</p>
+                <a href="{% url 'service' %}" class="service-card-link">Read More &rarr;</a>
             </div>
 
             <!-- CARD 8: IT & SOFTWARE SUPPORT -->
-            <div class="col-lg-3 col-md-6 text-center mb-5">
-                <div style="
-                    background: #ffffff;
-                    padding: 25px;
-                    border-radius: 18px;
-                    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-                    transition: 0.4s ease;
-                    cursor: pointer;
-                "
-                onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 18px 35px rgba(0,0,0,0.28)'"
-                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'">
-
-                    <div style="
-                        background: #007bff;
-                        padding: 20px;
-                        border-radius: 12px;
-                        margin-bottom: 20px;
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                    ">
-                        <i class="fa fa-2x fa-laptop" style="color:white;"></i>
-                    </div>
-
-                    <h6 style="font-weight:bold;">IT & Software Support</h6>
-                    <p>End-to-end IT and software solutions tailored for the logistics industry.</p>
-                    <a href="{% url 'service' %}" style="border-bottom:1px solid #007bff; text-decoration:none;">Read More</a>
-
+            <div class="service-card" data-animate data-animate-delay="800">
+                <div class="service-card-icon-container">
+                    <i class="fa fa-laptop service-card-icon"></i>
+                    <h6 class="service-card-title">IT & Software Support</h6>
                 </div>
+                <p class="service-card-text">End-to-end IT and software solutions tailored for the logistics industry.</p>
+                <a href="{% url 'service' %}" class="service-card-link">Read More &rarr;</a>
             </div>
 
         </div>
     </div>
 </div>
 
-<!-- Ethics section -->
-
-<div style="
-    background:#ffffff;
-    padding:35px 25px;
-    margin:40px auto;
-    max-width:850px;
-    border-radius:14px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.12);
-    text-align:center;
-    font-family:Arial, sans-serif;
-">
-
-    <!-- Badge -->
-    <div style="
-        display:inline-block;
-        background:#ff8c00;
-        color:#ffffff;
-        padding:6px 18px;
-        border-radius:30px;
-        font-weight:800;
-        font-size:14px;
-        margin-bottom:15px;
-    ">
-        OUR VALUES & ETHICS
-    </div>
-
-    <!-- Heading -->
-    <h3 style="
-        font-weight:800;
-        margin-bottom:25px;
-        color:#222;
-        font-size:22px;
-    ">
-        We Display Total Commitment To
-    </h3>
-
-    <!-- Points -->
-    <div style="
-        display:flex;
-        gap:18px;
-        justify-content:center;
-        flex-wrap:wrap;
-    ">
-
-        <!-- Item -->
-        <div style="
-            min-width:220px;
-            padding:12px 18px;
-            border-radius:10px;
-            background:#f5f8ff;
-            font-weight:600;
-            cursor:pointer;
-            transition:all 0.3s ease;
-        " onmouseover="this.style.background='#0d6efd'; this.style.color='#fff';"
-          onmouseout="this.style.background='#f5f8ff'; this.style.color='#000';">
-            ➜ Our Customers
+<!-- Ethics Section (enhanced with icons + colored borders) -->
+<div class="ethics-section" data-animate>
+    <div class="ethics-badge">OUR VALUES & ETHICS</div>
+    <h3 class="ethics-heading">We Display Total Commitment To</h3>
+    <div class="ethics-grid">
+        <div class="ethics-item" style="border-left:4px solid #0d6efd;">
+            <i class="fa fa-heart" style="color:#0d6efd;margin-right:8px;"></i>Our Customers
         </div>
-
-        <div style="
-            min-width:220px;
-            padding:12px 18px;
-            border-radius:10px;
-            background:#f5f8ff;
-            font-weight:600;
-            cursor:pointer;
-            transition:all 0.3s ease;
-        " onmouseover="this.style.background='#0d6efd'; this.style.color='#fff';"
-          onmouseout="this.style.background='#f5f8ff'; this.style.color='#000';">
-            ➜ Excellence in Service
+        <div class="ethics-item" style="border-left:4px solid #198754;">
+            <i class="fa fa-star" style="color:#198754;margin-right:8px;"></i>Excellence in Service
         </div>
-
-        <div style="
-            min-width:220px;
-            padding:12px 18px;
-            border-radius:10px;
-            background:#f5f8ff;
-            font-weight:600;
-            cursor:pointer;
-            transition:all 0.3s ease;
-        " onmouseover="this.style.background='#198754'; this.style.color='#fff';"
-          onmouseout="this.style.background='#f5f8ff'; this.style.color='#000';">
-            ➜ Teamwork
+        <div class="ethics-item" style="border-left:4px solid #ffc107;">
+            <i class="fa fa-users" style="color:#ffc107;margin-right:8px;"></i>Teamwork
         </div>
-
-        <div style="
-            min-width:220px;
-            padding:12px 18px;
-            border-radius:10px;
-            background:#f5f8ff;
-            font-weight:600;
-            cursor:pointer;
-            transition:all 0.3s ease;
-        " onmouseover="this.style.background='#198754'; this.style.color='#fff';"
-          onmouseout="this.style.background='#f5f8ff'; this.style.color='#000';">
-            ➜ Safety First
+        <div class="ethics-item" style="border-left:4px solid #dc3545;">
+            <i class="fa fa-shield-alt" style="color:#dc3545;margin-right:8px;"></i>Safety First
         </div>
-
-        <div style="
-            min-width:220px;
-            padding:12px 18px;
-            border-radius:10px;
-            background:#f5f8ff;
-            font-weight:600;
-            cursor:pointer;
-            transition:all 0.3s ease;
-        " onmouseover="this.style.background='#ff8c00'; this.style.color='#fff';"
-          onmouseout="this.style.background='#f5f8ff'; this.style.color='#000';">
-            ➜ Socio-Economic Cause
+        <div class="ethics-item" style="border-left:4px solid #ff8c00;">
+            <i class="fa fa-globe" style="color:#ff8c00;margin-right:8px;"></i>Socio-Economic Cause
         </div>
-
     </div>
 </div>
+<!-- Ethics Section End -->
 
-
-<!-- Ethics end -->
-
-<!-- Client section -->
-
-<div style="
-    width: 100%;
-    overflow: hidden;
-    padding: 35px 0;
-    background: linear-gradient(135deg, #ffffff, #f7f9fc);
-    border-radius: 14px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
-    margin-top: 40px;
-">
-
-    <h2 style="
-        text-align:center;
-        font-weight:800;
-        margin-bottom:30px;
-        color:#222;
-        letter-spacing:1px;
-    ">
-        Our Effective Clients
-    </h2>
-
-    <div style="
-        display:flex;
-        gap:70px;
-        align-items:center;
-        animation: slideLogos 28s linear infinite;
-        width:max-content;
-    " id="client-slider">
-
-        <!-- LOGOS (Repeated twice for seamless scroll) -->
-        <img src="/static/main/images/tata_logo.png">
-        <img src="/static/main/images/karamtara_logo.png">
-        <img src="/static/main/images/haldiram_logo.png">
-        <img src="/static/main/images/LT_logo.png">
-        <img src="/static/main/images/SAIL_Logo.png">
-        <img src="/static/main/images/narolac_logo.png">
-        <img src="/static/main/images/J&J_logo.png">
-        <img src="/static/main/images/SIA.png">
-        <img src="/static/main/images/IB_logo.png">
-        <img src="/static/main/images/k_logo.png">
-
-        <!-- Duplicate -->
-        <img src="/static/main/images/tata_logo.png">
-        <img src="/static/main/images/karamtara_logo.png">
-        <img src="/static/main/images/haldiram_logo.png">
-        <img src="/static/main/images/LT_logo.png">
-        <img src="/static/main/images/SAIL_Logo.png">
-        <img src="/static/main/images/narolac_logo.png">
-        <img src="/static/main/images/J&J_logo.png">
-        <img src="/static/main/images/SIA.png">
-        <img src="/static/main/images/IB_logo.png">
-        <img src="/static/main/images/k_logo.png">
-
+<!-- Client Section (enhanced with subheading) -->
+<div class="client-section" data-animate>
+    <h6 class="section-subheading text-center">Trusted By Industry Leaders</h6>
+    <h2 class="client-title">Our Effective Clients</h2>
+    <div class="client-slider" id="client-slider">
+        <img src="{% static 'main/images/tata_logo.png' %}" alt="Tata" loading="lazy">
+        <img src="{% static 'main/images/karamtara_logo.png' %}" alt="Karamtara" loading="lazy">
+        <img src="{% static 'main/images/haldiram_logo.png' %}" alt="Haldiram" loading="lazy">
+        <img src="{% static 'main/images/LT_logo.png' %}" alt="L&T" loading="lazy">
+        <img src="{% static 'main/images/SAIL_Logo.png' %}" alt="SAIL" loading="lazy">
+        <img src="{% static 'main/images/narolac_logo.png' %}" alt="Narolac" loading="lazy">
+        <img src="{% static 'main/images/J&J_logo.png' %}" alt="J&J" loading="lazy">
+        <img src="{% static 'main/images/SIA.png' %}" alt="SIA" loading="lazy">
+        <img src="{% static 'main/images/IB_logo.png' %}" alt="IB" loading="lazy">
+        <img src="{% static 'main/images/k_logo.png' %}" alt="K" loading="lazy">
+        <!-- Duplicate for seamless scroll -->
+        <img src="{% static 'main/images/tata_logo.png' %}" alt="Tata" loading="lazy">
+        <img src="{% static 'main/images/karamtara_logo.png' %}" alt="Karamtara" loading="lazy">
+        <img src="{% static 'main/images/haldiram_logo.png' %}" alt="Haldiram" loading="lazy">
+        <img src="{% static 'main/images/LT_logo.png' %}" alt="L&T" loading="lazy">
+        <img src="{% static 'main/images/SAIL_Logo.png' %}" alt="SAIL" loading="lazy">
+        <img src="{% static 'main/images/narolac_logo.png' %}" alt="Narolac" loading="lazy">
+        <img src="{% static 'main/images/J&J_logo.png' %}" alt="J&J" loading="lazy">
+        <img src="{% static 'main/images/SIA.png' %}" alt="SIA" loading="lazy">
+        <img src="{% static 'main/images/IB_logo.png' %}" alt="IB" loading="lazy">
+        <img src="{% static 'main/images/k_logo.png' %}" alt="K" loading="lazy">
     </div>
 </div>
-
-
-<style>
-@keyframes slideLogos {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-
-#client-slider:hover {
-    animation-play-state: paused;
-}
-
-#client-slider img {
-    height: 70px;
-    width: auto;
-    opacity: 0.9;
-    transition: 
-        transform 0.4s ease,
-        opacity 0.4s ease,
-        box-shadow 0.4s ease;
-}
-
-/* Hover effect */
-#client-slider img:hover {
-    transform: scale(1.15) translateY(-6px);
-    opacity: 1;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-}
-
-/* Subtle floating animation */
-#client-slider img {
-    animation: floatLogo 4s ease-in-out infinite;
-}
-
-@keyframes floatLogo {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-}
-</style>
-
-
-
-<!-- Client section end -->
+<!-- Client Section End -->
 
     <!-- Services End -->
 {% endblock %}
