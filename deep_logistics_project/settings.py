@@ -26,7 +26,11 @@ SECRET_KEY = 'django-insecure-f!4+!_qkwn*$97jbt+-)t&ukyuv1jb87b6k^3!r&svr_ld6v@n
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'deep-logistics-website.onrender.com',
+    'localhost',
+    '127.0.0.1',
+]
 
 
 # Application definition
